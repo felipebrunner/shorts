@@ -106,6 +106,37 @@ dialog::backdrop{background:#030406ed;backdrop-filter:blur(10px)}
 }
 @media(max-width:370px){.copy p{font-size:14px}.copy .actions{gap:3px 10px}.actions .compare{font-size:9px}.actions .watch{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}.alternate{opacity:0}}
+
+#about{background:linear-gradient(125deg,#141517,#0c0d10 78%);padding-inline:max(var(--gap),8vw)}
+#about .spread{grid-template-columns:minmax(0,40%) minmax(0,51%);gap:9%;max-width:1500px}
+#about .copy{order:1}
+#about .screen{max-width:min(61svh,590px)}
+#about .screen img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;box-shadow:0 25px 70px #0005}
+#about h2{font-size:clamp(68px,8.2vw,148px);line-height:.86;margin:30px 0 26px}
+#about em{display:block;color:var(--tone);font-weight:400}
+#about .training{font-size:clamp(13px,1.08vw,18px);color:var(--paper);display:flex;align-items:center;gap:10px;margin:0 0 18px}
+#about .training svg{color:var(--tone);width:22px;height:22px}
+#about p{max-width:44ch}
+.handle{display:inline-flex;gap:12px;align-items:center;margin-top:25px;min-height:46px;border-bottom:1px solid var(--tone);font-size:clamp(16px,1.4vw,21px);font-weight:700}
+.handle svg{color:var(--tone)}.handle svg:last-child{width:16px;margin-left:10px}
+#contact .compare{text-transform:none;font-size:15px;letter-spacing:.01em}
+#contact .foot a{min-height:34px}
+@media(max-width:900px){
+ #about{padding:88px var(--gap) 86px}
+ #about .spread{gap:30px;align-items:flex-start;max-width:560px}
+ #about .screen{width:min(80%,37svh,380px);max-width:none}
+ #about .screen img{aspect-ratio:1/1}
+ #about h2{font-size:clamp(44px,12.8vw,80px);margin:16px 0;line-height:1}
+ #about em{display:inline}
+ #about .training{margin:0 0 12px}
+ #about .handle{margin-top:14px}
+ #contact .foot{flex-direction:row;align-items:center;gap:8px 18px}
+}
+@media(max-width:620px){
+ #contact{padding-bottom:135px}
+ #contact .foot{letter-spacing:.03em}
+ #contact .foot a{min-height:28px}
+}
 </style>
 </head>
 <body class="shorts">
@@ -173,17 +204,31 @@ dialog::backdrop{background:#030406ed;backdrop-filter:blur(10px)}
    <button class="image" data-film="3" aria-labelledby="t-passarinho"><img src="https://felipebrunner.github.io/assets/passarinho.webp" alt="" loading=lazy><video muted playsinline loop disablepictureinpicture preload="none" data-src="https://felipebrunner.github.io/assets/passarinho-loop.mp4" poster="https://felipebrunner.github.io/assets/passarinho.webp" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
    <div class="ruler"><strong>04</strong><div class="ticks"><b></b></div><span>04</span></div>
   </div></div>
-  <a class="next" href="#contact"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Contato">Contact</span></a>
-  </section></main>
+  <a class="next" href="#about"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Sobre mim">About me</span></a>
+  </section>
+<section id="about" class="piece" aria-labelledby="editor-name">
+ <div class="spread">
+  <div class="screen"><img src="assets/felipe.webp" width="1080" height="1080" loading="lazy" alt="Felipe Brunner"></div>
+  <div class="copy">
+   <div class="eyebrow" data-pt="Sobre mim">About me</div>
+   <h2 id="editor-name">Felipe <em>Brunner</em></h2>
+   <div class="training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9l11-5 11 5-11 5-11-5zm4 2v5q7 6 14 0v-5m3-1v6"/></svg><span data-pt="Formado em Jornalismo">Degree in Journalism</span></div>
+   <p data-pt="Sou editor de vídeos curtos em Parintins, na Amazônia brasileira. Muitas vezes, começo pelo som. Em Curupira, um assobio avisa que tem alguém na mata antes de você ver qualquer coisa.">I edit short videos in Parintins, in the Brazilian Amazon. I often start with a sound. In Curupira, a whistle tells you someone’s there before you see a thing.</p>
+   <a class="handle" href="https://www.instagram.com/felipebrunner/" aria-label="Instagram @felipebrunner" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ig"/></svg>@felipebrunner<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </div>
+ </div>
+ <a class="next" href="#contact"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Contato">Contact</span></a>
+</section>
+</main>
 <button id="motion" aria-label="Pause previews"><svg><use href="#pause"/></svg></button>
 <footer id="contact"><div class="eyebrow">Felipe Brunner &nbsp; / &nbsp; <span data-pt="Editor de vídeo">Video editor</span></div>
 <h2><span data-pt="Vamos">Let’s</span> <i data-pt="editar.">edit.</i></h2>
 <p><span data-pt="Me mande um trecho e conte o que você quer que o público sinta nos primeiros três segundos.">Send me a clip and tell me what you want people to feel in the first three seconds.</span></p>
 <div class="actions"><a class="watch" href="mailto:felipebrunner@gmail.com?subject=Shorts%20editing">felipebrunner@gmail.com<svg><use href="#diagonal"/></svg></a>
 <a href="https://www.instagram.com/felipebrunner/" class="compare" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@felipebrunner</a></div>
-<div class="foot"><span data-pt="Formado em Jornalismo · Parintins, Brasil">Journalism graduate · Parintins, Brazil</span><a class="textlink" href="#curupira"><span data-pt="Voltar ao topo">Back to top</span> ↑</a></div></footer>
+<div class="foot"><a href="#about">© Felipe Brunner</a><a href="https://www.instagram.com/felipebrunner/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="textlink" href="#curupira"><span data-pt="Voltar ao topo">Back to top</span> ↑</a></div></footer>
 <dialog id="menu" aria-labelledby="workTitle"><div class="playerTop" style="padding-inline:0"><div id="workTitle" class="eyebrow" data-pt="Projetos">Selected work</div><button class="close" data-label="Fechar" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
-<a href="#curupira"><small>01</small>Curupira<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#natal"><small>02</small><span data-pt="O Mágico Natal em Parintins">A Magical Christmas in Parintins</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#iara"><small>03</small>Iara<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#passarinho"><small>04</small><span data-pt="O Passarinho">The Little Bird</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#contact"><small>FB</small><span data-pt="Contato">Contact</span><svg><use href="#diagonal"/></svg></a></dialog>
+<a href="#curupira"><small>01</small>Curupira<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#natal"><small>02</small><span data-pt="O Mágico Natal em Parintins">A Magical Christmas in Parintins</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#iara"><small>03</small>Iara<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#passarinho"><small>04</small><span data-pt="O Passarinho">The Little Bird</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#about"><small>FB</small><span data-pt="Sobre mim">About me</span><svg><use href="#diagonal"/></svg></a><a href="#contact"><small>↗</small><span data-pt="Contato">Contact</span><svg><use href="#diagonal"/></svg></a></dialog>
 <dialog id="movie" aria-labelledby="now"><div class="playerTop"><h3 id="now"></h3><button class="close" data-label="Fechar" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
 <div class="player"></div><div class="playerFoot"><span id="detail"></span><button id="switch"></button><span id="yt" hidden></span></div></dialog>
 <script>
