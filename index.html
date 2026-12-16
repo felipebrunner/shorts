@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Brunner — Shorts</title>
+<meta name="description" content="Felipe Brunner, Short-form video editor based in the Brazilian Amazon. Watch selected edits and get in touch.">
+<meta name="theme-color" content="#0d0e11"><meta property="og:title" content="Shorts by Felipe Brunner">
+<meta property="og:image" content="https://felipebrunner.github.io/assets/curupira.webp">
+<link rel="icon" href="https://felipebrunner.github.io/icon.svg">
+<link rel="preload" href="https://felipebrunner.github.io/assets/fonts/roman.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Folio;src:url(https://felipebrunner.github.io/assets/fonts/roman.woff);font-display:swap}
+@font-face{font-family:Folio;src:url(https://felipebrunner.github.io/assets/fonts/italic.woff);font-display:swap;font-style:italic}
+@font-face{font-family:Text;src:url(https://felipebrunner.github.io/assets/fonts/regular.woff);font-display:swap}
+@font-face{font-family:Text;src:url(https://felipebrunner.github.io/assets/fonts/bold.woff);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#0b0d10;--paper:#fff6e7;--muted:#c5c3c1;--tone:#ff856e;--gap:clamp(22px,5.4vw,112px);--hair:#fff5e532;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px Text,Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}button,a{background:none;padding:0;border:0;color:inherit;cursor:pointer;text-decoration:none;font:inherit;touch-action:manipulation}button{display:inline-flex;align-items:center;justify-content:center}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:focus-visible{outline:2px solid var(--tone);outline-offset:4px}
+header,.identity,.tools,.textlink,.actions,.next,.ruler,.foot,.playerTop,.playerFoot,.watch,.compare,.brand,.tools>div{display:flex;align-items:center}
+header{position:fixed;inset:0 0 auto;height:88px;padding:0 var(--gap);justify-content:space-between;z-index:9;background:linear-gradient(#0b0d10f7,#0b0d10cf 68%,transparent)}
+.identity,.tools{gap:clamp(17px,2.4vw,48px)}
+.brand{gap:14px;font-size:14px;font-weight:700;letter-spacing:.035em}
+.logo{font:34px/.92 Folio,Georgia,serif;letter-spacing:-.125em;padding-right:.1em}.logo i{color:var(--tone)}
+.index,.tools,.textlink,.eyebrow,.next,.watch,.compare,.ruler,.foot,small,.playerFoot,.langs{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.index{gap:10px;padding:13px 0}.index:before{content:"";width:17px;height:5px;border-block:1.5px solid}
+.tools>div{gap:5px;color:#ffffff60}.tools button{height:44px;width:28px;color:#c3c3c3}.tools button[aria-pressed=true],a:hover,.index:hover,.tools button:hover,.compare:hover{color:var(--tone)}
+.tools a{display:flex;align-items:center;min-height:40px}.textlink{gap:8px}.textlink svg,.next svg{width:16px;height:16px}
+.piece,footer{position:relative;isolation:isolate;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:114px var(--gap) 96px;overflow:hidden;border-bottom:1px solid #ffffff10}
+.piece:before,footer:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 79% 52%,color-mix(in srgb,var(--tone) 12%,transparent),transparent 62%)}
+.shorts .cover:before{background:radial-gradient(ellipse at 77% 42%,#232346 0%,#111424 46%,#0a0b10 81%)}
+.spread{display:grid;width:100%;max-width:1940px;margin:auto;grid-template-columns:38% 57%;gap:5%;align-items:center}
+.piece:nth-child(even) .spread{grid-template-columns:57% 38%}.piece:nth-child(even) .copy{order:1}.piece:nth-child(even):before{transform:scaleX(-1)}
+.tall .spread{grid-template-columns:48% 46%;gap:6%}
+.tall:nth-child(even) .spread{grid-template-columns:46% 48%}
+.copy{position:relative;z-index:2}.eyebrow{display:flex;align-items:center;gap:14px;line-height:1.4;color:var(--tone);letter-spacing:.19em}
+.eyebrow:before{content:"";width:34px;border-top:1px solid}
+h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3{font-family:Folio,Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(108px,14vw,285px);line-height:.95;margin:12px 0 30px -.04em}
+.shorts h1{font-size:clamp(106px,15.8vw,315px)}h1 i,h2 i{color:var(--tone)}
+h2{font-size:clamp(56px,6.4vw,134px);line-height:.97;margin:22px 0 20px -.02em}
+h2.long{font-size:clamp(48px,5.3vw,120px)}
+.cover h2{font:italic 400 clamp(38px,3.6vw,76px)/1 Folio,Georgia,serif;letter-spacing:-.03em;margin-bottom:12px}
+p{font-size:clamp(15px,1.17vw,22px);max-width:40ch;color:var(--muted);line-height:1.65;text-wrap:pretty}
+.actions{gap:18px 24px;flex-wrap:wrap;margin-top:32px}
+.watch,.compare{gap:10px;min-height:50px;letter-spacing:.075em;transition:.3s}
+.watch{padding:0 20px;border-radius:40px;background:var(--paper);color:#121315}
+.watch svg{width:15px}.watch small{font:inherit;opacity:.7;font-variant-numeric:tabular-nums;letter-spacing:.03em;border-left:1px solid #17171744;padding-left:10px}
+.watch:hover{background:var(--tone);transform:translateY(-2px)}
+.compare svg{color:var(--tone)}
+.screen{width:100%;position:relative;justify-self:center}
+.tall .screen{width:min(100%,54svh);max-width:670px}
+.image{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#101010;box-shadow:0 32px 100px #0006;border-radius:3px}
+.tall .image{aspect-ratio:720/890}#iara .image{aspect-ratio:720/850}
+.image:after{content:"";position:absolute;inset:0;border:1px solid #fff2;pointer-events:none}
+.image img,.image video,.player>video,.player>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.image video{opacity:0;transition:opacity .25s}.image video.ready{opacity:1}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;background:#0d0e1173;backdrop-filter:blur(8px);border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;transform:scale(.87);opacity:0;transition:.27s}
+.image:hover .play,.image:focus-visible .play{opacity:1;transform:scale(1)}
+.ruler{gap:15px;position:absolute;width:100%;top:calc(100% + 15px);font-size:10px;font-variant-numeric:tabular-nums;color:#fff9}.ruler strong{color:var(--tone)}
+.ticks{position:relative;flex:1;height:8px;background:repeating-linear-gradient(90deg,#ffffff4f 0 1px,transparent 1px 7px)}
+.ticks b{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--tone) 0 1px,transparent 1px 7px);clip-path:inset(0 var(--remaining,90%) 0 0)}
+.next{position:absolute;bottom:32px;left:var(--gap);gap:13px;font-size:10px;color:#ffffffbd;letter-spacing:.17em;min-height:40px}.next svg{color:var(--tone);height:21px}
+#motion{position:fixed;right:var(--gap);bottom:30px;z-index:5;width:44px;height:44px;border:1px solid #fff5;border-radius:50%;background:#121317b0;backdrop-filter:blur(8px)}#motion svg{width:16px}
+footer{flex-direction:column;align-items:flex-start;justify-content:center}
+footer h2{font-size:clamp(88px,14vw,280px);margin:32px 0}
+footer .actions{margin:30px 0 0}
+.foot{position:absolute;bottom:40px;left:var(--gap);right:calc(var(--gap) + 74px);padding-top:22px;justify-content:space-between;border-top:1px solid var(--hair);gap:24px;color:#fff9;letter-spacing:.06em}
+dialog{background:#111318;border:1px solid var(--hair);padding:0;color:inherit;max-width:95vw;max-height:94dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#030406ed;backdrop-filter:blur(10px)}
+#menu{width:600px;padding:20px 28px 30px}#menu a{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--hair);font:clamp(26px,4vw,40px)/1.1 Folio,Georgia,serif}
+#menu small{color:var(--tone);font-family:Text,sans-serif}#menu a svg{margin-left:auto}
+.playerTop,.playerFoot{gap:14px;justify-content:space-between;padding:8px 20px;min-height:58px}
+.playerTop h3{font-size:clamp(23px,3vw,34px);line-height:1;letter-spacing:-.02em}
+.close{width:44px;height:44px;flex-shrink:0}
+#movie{width:min(94vw,130svh,1500px)}#movie.vertical{width:min(94vw,58svh,760px)}
+.player{position:relative;aspect-ratio:16/9;background:black}
+.vertical .player{aspect-ratio:720/890}.player>video{object-fit:contain}
+.playerFoot{font-size:10px;flex-wrap:wrap}.playerFoot button{font:inherit;text-transform:inherit;letter-spacing:inherit;min-height:36px;color:var(--tone)}
+[hidden]{display:none!important}
+.alternate{animation:cross 7s infinite alternate ease-in-out}
+@keyframes cross{0%,18%{opacity:0;transform:scale(1.03)}85%,100%{opacity:1;transform:scale(1.1)}}
+.paused .alternate{animation-play-state:paused}
+@media(min-width:901px) and (max-height:760px){.piece{padding-block:88px 82px}.tall .screen{width:min(100%,49svh)}.actions{margin-top:20px}.cover h1{font-size:min(14vw,24svh);margin-bottom:18px}.next,#motion{bottom:18px}}
+@media(max-width:1080px){.actions{gap:10px 14px}.watch,.compare{font-size:10px}.watch{padding:0 15px}}
+@media(max-width:900px){
+ header{height:68px}.tools,.identity{gap:16px}.brand{font-size:13px;gap:10px}.logo{font-size:29px}
+ .spread,.tall .spread,.piece:nth-child(even) .spread,.tall:nth-child(even) .spread{display:flex;flex-direction:column;gap:42px}
+ .copy,.piece:nth-child(even) .copy{order:1;width:min(100%,660px)}
+ .piece,footer{padding-block:84px 78px}.screen{width:min(100%,660px)}.tall .screen{width:min(100%,34svh,440px)}
+ .ruler{top:calc(100% + 11px)}.copy h1,.shorts h1{font-size:clamp(82px,19vw,136px);margin:4px 0 12px -.035em}
+ .cover h2{font-size:clamp(33px,6vw,54px);margin:0 0 10px}h2,h2.long{font-size:clamp(44px,10vw,88px);margin:14px 0}
+ .eyebrow{font-size:10px;letter-spacing:.14em}.actions{margin-top:20px}p{max-width:52ch;line-height:1.55}
+ .next,#motion{bottom:14px}.foot{bottom:24px;font-size:9px}.foot .textlink{font-size:9px}
+ .tall.cover .screen{width:min(88%,33svh,410px)}
+}
+@media(max-width:620px){
+ .index>span,.tools .textlink{display:none}.brand{font-size:12px;gap:8px}.brand>span+span{line-height:1.1;max-width:58px}.index{width:36px;height:44px}.tools,.identity{gap:15px}
+ .piece{padding-top:76px;padding-bottom:72px}.spread,.piece:nth-child(even) .spread,.tall .spread,.tall:nth-child(even) .spread{gap:38px}
+ .copy h1,.shorts h1{font-size:clamp(78px,22vw,106px);margin:5px 0 10px -.03em}
+ .watch,.compare{font-size:10px;gap:7px;letter-spacing:.035em;min-height:46px}.watch{padding:0 14px}.compare svg{width:17px}
+ .actions{gap:6px 15px}.next{font-size:9px;bottom:12px}#motion{bottom:12px}
+ .playerTop,.playerFoot{padding:6px 12px;min-height:50px}.playerFoot{gap:6px}.foot{flex-wrap:wrap;gap:10px}
+ footer .actions{flex-direction:column;align-items:start}footer .watch{font-size:12px;text-transform:none;letter-spacing:.02em}
+}
+@media(max-width:370px){.copy p{font-size:14px}.copy .actions{gap:3px 10px}.actions .compare{font-size:9px}.actions .watch{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}.alternate{opacity:0}}
+</style>
+</head>
+<body class="shorts">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol viewBox="0 0 24 24" id="play"><path d="M6 3L21 12 6 21Z" fill="currentColor" stroke="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3.3"/></symbol>
+<symbol viewBox="0 0 24 24" id="ig"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.7" r=".6" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="ab"><path d="M12 2v20M9 5H2v14h7M15 5h7v14h-7M15 8l4-3M15 13l7-6M15 18l7-6M19 19l3-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="diagonal"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 2v20M5 15l7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header>
+<div class="identity"><a href="#curupira" class="brand" aria-label="Felipe Brunner"><span class="logo">F<i>B</i></span><span>Felipe Brunner</span></a>
+<button class="index" aria-haspopup="dialog" aria-label="Projects" data-label="Projetos"><span data-pt="Projetos">Work</span></button></div>
+<div class="tools">
+<div><button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button> / <button lang="pt-BR" data-lang="pt" aria-label="Português" aria-pressed="false">PT</button></div>
+<a aria-label="Instagram" target="_blank" rel="noopener" href="https://www.instagram.com/felipebrunner/"><svg><use href="#ig"/></svg></a>
+<a href="#contact" class="textlink"><span data-pt="Contato">Contact</span><svg><use href="#diagonal"/></svg></a>
+</div></header>
+<main><section id="curupira" class="piece cover tall" style="--tone:#ff856e" aria-labelledby="t-curupira">
+  <div class="spread"><div class="copy">
+   <div class="eyebrow"><span data-pt="Editor de vídeos curtos">Short-form video editor</span></div><h1>Shorts<i>.</i></h1>
+   <h2 id="t-curupira" class="">Curupira</h2>
+   <p><span data-pt="Um assobio no escuro. Pegadas ao contrário. Deixei o som guiar cada corte até o guardião da floresta aparecer.">A whistle in the dark. Footprints going the wrong way. I let the sound lead each cut until the forest guardian comes into view.</span></p>
+   <div class="actions"><button class="watch" data-film="0"><svg aria-hidden="true"><use href="#play"/></svg><span data-pt="Ver filme">Watch film</span><small><span data-pt="01:24">01:21</span></small></button></div>
+  </div>
+  <div class="screen">
+   <button class="image" data-film="0" aria-labelledby="t-curupira"><img src="https://felipebrunner.github.io/assets/curupira.webp" alt="" fetchpriority=high><video muted playsinline loop disablepictureinpicture preload="auto" src="https://felipebrunner.github.io/assets/curupira-loop.mp4" poster="https://felipebrunner.github.io/assets/curupira.webp" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+   <div class="ruler"><strong>01</strong><div class="ticks"><b></b></div><span>04</span></div>
+  </div></div>
+  <a class="next" href="#natal"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Role para explorar">Scroll to explore</span></a>
+  </section><section id="natal" class="piece  " style="--tone:#ffbd83" aria-labelledby="t-natal">
+  <div class="spread"><div class="copy">
+   <div class="eyebrow"><span data-pt="Sátira">Satire</span></div>
+   <h2 id="t-natal" class="long"><span data-pt="O Mágico Natal em Parintins">A Magical Christmas in Parintins</span></h2>
+   <p><span data-pt="Um clássico de Natal toca enquanto o Papai Noel distribui máscaras. Intercalei a festa e a fumaça para mostrar como foi aquele dezembro em Parintins.">A Christmas classic plays as Santa hands out face masks. I cut between the celebrations and the smoke to show what December felt like in Parintins.</span></p>
+   <div class="actions"><button class="watch" data-film="1"><svg aria-hidden="true"><use href="#play"/></svg><span data-pt="Ver filme">Watch film</span><small>00:43</small></button></div>
+  </div>
+  <div class="screen">
+   <button class="image" data-film="1" aria-labelledby="t-natal"><img src="https://felipebrunner.github.io/assets/natal.webp" alt="" loading=lazy><video muted playsinline loop disablepictureinpicture preload="none" data-src="https://felipebrunner.github.io/assets/natal-loop.mp4" poster="https://felipebrunner.github.io/assets/natal.webp" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+   <div class="ruler"><strong>02</strong><div class="ticks"><b></b></div><span>04</span></div>
+  </div></div>
+  <a class="next" href="#iara"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Próxima edição">Next edit</span></a>
+  </section><section id="iara" class="piece  tall" style="--tone:#92dfc3" aria-labelledby="t-iara">
+  <div class="spread"><div class="copy">
+   <div class="eyebrow"><span data-pt="Comédia animada">Animated comedy</span></div>
+   <h2 id="t-iara" class="">Iara</h2>
+   <p><span data-pt="O pescador chega tarde com uma desculpa e tanto. O segredo foi acertar a hora de cortar do canto da Iara para a reação da esposa.">A fisherman has quite an excuse for getting home late. The trick was knowing when to cut from Iara’s song to his wife’s face.</span></p>
+   <div class="actions"><button class="watch" data-film="2"><svg aria-hidden="true"><use href="#play"/></svg><span data-pt="Ver filme">Watch film</span><small><span data-pt="01:32">01:33</span></small></button></div>
+  </div>
+  <div class="screen">
+   <button class="image" data-film="2" aria-labelledby="t-iara"><img src="https://felipebrunner.github.io/assets/iara.webp" alt="" loading=lazy><video muted playsinline loop disablepictureinpicture preload="none" data-src="https://felipebrunner.github.io/assets/iara-loop.mp4" poster="https://felipebrunner.github.io/assets/iara.webp" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+   <div class="ruler"><strong>03</strong><div class="ticks"><b></b></div><span>04</span></div>
+  </div></div>
+  <a class="next" href="#passarinho"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Próxima edição">Next edit</span></a>
+  </section><section id="passarinho" class="piece  " style="--tone:#f8ce84" aria-labelledby="t-passarinho">
+  <div class="spread"><div class="copy">
+   <div class="eyebrow"><span data-pt="Música e humor">Music &amp; comedy</span></div>
+   <h2 id="t-passarinho" class=""><span data-pt="O Passarinho">The Little Bird</span></h2>
+   <p><span data-pt="Um duende de Natal pega o microfone na praça. Cortei na batida da música para levar a banda da rua ao palco.">A Christmas elf takes the mic in the town square. I cut on the beat to take the band from the street to the stage.</span></p>
+   <div class="actions"><button class="watch" data-film="3"><svg aria-hidden="true"><use href="#play"/></svg><span data-pt="Ver filme">Watch film</span><small>00:40</small></button></div>
+  </div>
+  <div class="screen">
+   <button class="image" data-film="3" aria-labelledby="t-passarinho"><img src="https://felipebrunner.github.io/assets/passarinho.webp" alt="" loading=lazy><video muted playsinline loop disablepictureinpicture preload="none" data-src="https://felipebrunner.github.io/assets/passarinho-loop.mp4" poster="https://felipebrunner.github.io/assets/passarinho.webp" aria-hidden="true"></video><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+   <div class="ruler"><strong>04</strong><div class="ticks"><b></b></div><span>04</span></div>
+  </div></div>
+  <a class="next" href="#contact"><svg aria-hidden="true"><use href="#down"/></svg><span data-pt="Contato">Contact</span></a>
+  </section></main>
+<button id="motion" aria-label="Pause previews"><svg><use href="#pause"/></svg></button>
+<footer id="contact"><div class="eyebrow">Felipe Brunner &nbsp; / &nbsp; <span data-pt="Editor de vídeo">Video editor</span></div>
+<h2><span data-pt="Vamos">Let’s</span> <i data-pt="editar.">edit.</i></h2>
+<p><span data-pt="Me mande um trecho e conte o que você quer que o público sinta nos primeiros três segundos.">Send me a clip and tell me what you want people to feel in the first three seconds.</span></p>
+<div class="actions"><a class="watch" href="mailto:felipebrunner@gmail.com?subject=Shorts%20editing">felipebrunner@gmail.com<svg><use href="#diagonal"/></svg></a>
+<a href="https://www.instagram.com/felipebrunner/" class="compare" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@felipebrunner</a></div>
+<div class="foot"><span data-pt="Formado em Jornalismo · Parintins, Brasil">Journalism graduate · Parintins, Brazil</span><a class="textlink" href="#curupira"><span data-pt="Voltar ao topo">Back to top</span> ↑</a></div></footer>
+<dialog id="menu" aria-labelledby="workTitle"><div class="playerTop" style="padding-inline:0"><div id="workTitle" class="eyebrow" data-pt="Projetos">Selected work</div><button class="close" data-label="Fechar" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<a href="#curupira"><small>01</small>Curupira<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#natal"><small>02</small><span data-pt="O Mágico Natal em Parintins">A Magical Christmas in Parintins</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#iara"><small>03</small>Iara<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#passarinho"><small>04</small><span data-pt="O Passarinho">The Little Bird</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a><a href="#contact"><small>FB</small><span data-pt="Contato">Contact</span><svg><use href="#diagonal"/></svg></a></dialog>
+<dialog id="movie" aria-labelledby="now"><div class="playerTop"><h3 id="now"></h3><button class="close" data-label="Fechar" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<div class="player"></div><div class="playerFoot"><span id="detail"></span><button id="switch"></button><span id="yt" hidden></span></div></dialog>
+<script>
+const films=[{"key": "curupira", "title": ["Curupira"], "category": ["Amazonian folklore", "Folclore amazônico"], "desc": ["A whistle in the dark. Footprints going the wrong way. I let the sound lead each cut until the forest guardian comes into view.", "Um assobio no escuro. Pegadas ao contrário. Deixei o som guiar cada corte até o guardião da floresta aparecer."], "dur": ["01:21", "01:24"], "accent": "ff856e", "tall": true, "bilingual": true}, {"key": "natal", "title": ["A Magical Christmas in Parintins", "O Mágico Natal em Parintins"], "category": ["Satire", "Sátira"], "desc": ["A Christmas classic plays as Santa hands out face masks. I cut between the celebrations and the smoke to show what December felt like in Parintins.", "Um clássico de Natal toca enquanto o Papai Noel distribui máscaras. Intercalei a festa e a fumaça para mostrar como foi aquele dezembro em Parintins."], "dur": ["00:43"], "accent": "ffbd83"}, {"key": "iara", "title": ["Iara"], "category": ["Animated comedy", "Comédia animada"], "desc": ["A fisherman has quite an excuse for getting home late. The trick was knowing when to cut from Iara’s song to his wife’s face.", "O pescador chega tarde com uma desculpa e tanto. O segredo foi acertar a hora de cortar do canto da Iara para a reação da esposa."], "dur": ["01:33", "01:32"], "accent": "92dfc3", "tall": true, "bilingual": true}, {"key": "passarinho", "title": ["The Little Bird", "O Passarinho"], "category": ["Music & comedy", "Música e humor"], "desc": ["A Christmas elf takes the mic in the town square. I cut on the beat to take the band from the street to the stage.", "Um duende de Natal pega o microfone na praça. Cortei na batida da música para levar a banda da rua ao palco."], "dur": ["00:40"], "accent": "f8ce84"}];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],base='https://felipebrunner.github.io/assets/';
+const dialog=$('#movie'),menu=$('#menu'),stage=$('.player'),motion=$('#motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let pt=new URLSearchParams(location.search).get('lang')==='pt',paused=reduced.matches,editing=false,audioPT=false;
+const pieces=all('.piece'),loops=all('.image video'),visible=new Set();
+function translate(){
+ document.documentElement.lang=pt?'pt-BR':'en';
+ all('[data-pt]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=pt?el.dataset.pt:el.dataset.en});
+ all('[data-label]').forEach(el=>{el.dataset.english??=el.getAttribute('aria-label');el.setAttribute('aria-label',pt?el.dataset.label:el.dataset.english)});
+ all('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.lang==='pt')===pt)));
+ sync();
+}
+all('[data-lang]').forEach(btn=>btn.onclick=()=>{pt=btn.dataset.lang==='pt';translate()});
+function sync(){
+ let stop=paused||dialog.open||menu.open||document.hidden;
+ document.body.classList.toggle('paused',stop);
+ motion.querySelector('use').setAttribute('href',paused?'#play':'#pause');
+ let action=paused?(pt?'Ativar prévias':'Play previews'):(pt?'Pausar prévias':'Pause previews');
+ motion.setAttribute('aria-label',action);motion.title=action;
+ loops.forEach(v=>{
+  if(stop||!visible.has(v)){v.pause();return}
+  if(!v.hasAttribute('src'))v.src=v.dataset.src;
+  v.muted=true;
+  v.play().catch(()=>{});
+ });
+}
+motion.onclick=()=>{paused=!paused;sync()};
+document.addEventListener('visibilitychange',sync);
+const warm=new IntersectionObserver(items=>items.forEach(({target:v,isIntersecting:on})=>{
+ if(on&&!paused&&!v.hasAttribute('src')){v.preload='metadata';v.src=v.dataset.src;warm.unobserve(v)}
+}),{rootMargin:'340px'});
+const io=new IntersectionObserver(items=>{
+ items.forEach(({target:v,isIntersecting:on})=>{if(on)visible.add(v);else visible.delete(v)});sync()
+},{rootMargin:'32px'});
+loops.forEach(v=>{
+ v.onplaying=()=>v.classList.add('ready');
+ v.ontimeupdate=()=>{if(v.duration)v.closest('.screen').querySelector('b').style.setProperty('--remaining',(100-100*v.currentTime/v.duration)+'%')};
+ warm.observe(v);io.observe(v)
+});
+let busy=false;
+function animate(){
+ busy=false;
+ const h=innerHeight;
+ pieces.forEach((s,i)=>{
+  const r=s.getBoundingClientRect();
+  if(r.bottom<0||r.top>h)return;
+  if(!reduced.matches){
+   let delta=Math.max(0,r.top-h*.41)/h;
+   let out=Math.min(0,r.top)/h;
+   const text=s.querySelector('.copy'),frame=s.querySelector('.screen');
+   text.style.transform='translateY('+Math.round(delta*110-out*36)+'px)';
+   text.style.opacity=Math.max(.1,1-delta*1.7);
+   frame.style.transform='translateY('+Math.round(-out*60)+'px) scale('+(1-delta*.11)+')';
+  }
+ });
+}
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(animate)}},{passive:true});
+addEventListener('resize',animate);
+$('.index').onclick=()=>{menu.showModal();sync()};
+all('#menu a').forEach(a=>a.onclick=()=>menu.close());
+[menu,dialog].forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+ d.onclose=()=>{if(d===dialog)clearPlayer();sync()};
+});
+function clearPlayer(){
+ const v=stage.querySelector('video');
+ if(v){v.pause();v.removeAttribute('src');v.load()}
+ stage.replaceChildren()
+}
+function openFilm(i,compare=false,portuguese=pt){
+ const w=films[i];editing=compare;audioPT=portuguese;
+ clearPlayer();dialog.classList.toggle('vertical',!!w.tall);
+ $('#now').textContent=w.title[+pt]||w.title[0];
+ const toggle=$('#switch'),both=!!w.sample&&!!document.querySelector('[data-compare="'+i+'"]');
+ toggle.hidden=!both&&!w.bilingual;$('#yt').hidden=!w.doc;
+ if(both){
+  toggle.textContent=editing?(pt?'Ver edição final':'Watch final edit'):(pt?'Antes e depois':'Before & after');
+  toggle.onclick=()=>openFilm(i,!editing)
+ }else if(w.bilingual){
+  toggle.textContent=audioPT?'Watch in English':'Assistir em português';
+  toggle.onclick=()=>openFilm(i,false,!audioPT);
+ }
+ $('#detail').textContent=editing?(pt?'Antes e depois · 00:23':'Before & after · 00:23'):w.sample?(pt?'Edição final':'Final edit')+' · '+w.dur[0]:(w.bilingual&&!audioPT?'English':w.key==='natal'?(pt?'Sátira musical':'Musical satire'):'Português')+' · '+(w.dur[+audioPT]||w.dur[0]);
+ if(!dialog.open)dialog.showModal();sync();
+ const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
+ v.src=(w.sample?'assets/':base)+w.key+(editing?'-edit':w.bilingual&&!audioPT?'-en':'')+'.mp4';
+ v.onerror=()=>{if(v.isConnected)$('#detail').textContent=pt?'Falha ao carregar. Feche e tente de novo.':'Could not load this edit. Close and try again.'};
+ stage.append(v);v.play().catch(()=>{});
+}
+all('[data-film]').forEach(btn=>btn.onclick=()=>openFilm(+btn.dataset.film));
+all('[data-compare]').forEach(btn=>btn.onclick=()=>openFilm(+btn.dataset.compare,true));
+translate();animate();
+</script></body></html>
